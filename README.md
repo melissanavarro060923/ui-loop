@@ -43,6 +43,28 @@ O copiá `SKILL.md` a `~/.claude/skills/ui-loop/SKILL.md` (global) o `.claude/sk
 | <dominio> | <repo-docs> | <repo-be> | <repo-fe> | develop |
 ```
 
+Dos secciones opcionales que el skill aprovecha si están, y de las que se arrepiente si no:
+
+```markdown
+## 3. Design system
+| Qué | Dónde |
+|-----|-------|
+| Librería | <repo-ds> |
+| Catálogo documentado | <ruta al catálogo de componentes, si existe> |
+
+## 4. Restricciones transversales del frente
+| Restricción | Detalle |
+|-------------|---------|
+| <ej: portal obligatorio en overlays> | <detalle> |
+| <ej: plataformas fuera de alcance> | <detalle> |
+| <ej: política de overrides sobre el design system> | <detalle> |
+| <ej: idioma y voz de los copies> | <detalle> |
+```
+
+El **catálogo** le ahorra al skill traducir clases utilitarias a mano para averiguar si un componente ya
+existe. Las **restricciones transversales** son ciertas en todas las rondas: declararlas una vez evita
+redescubrirlas en cada corrida, o descubrirlas mal.
+
 **Los repos clonados.** El skill se detiene si falta el backend: la mayoría de las respuestas de diseño viven ahí, y sin él degrada a la divergencia que vino a evitar.
 
 **Un contrato**, o la disposición a crearlo en la primera corrida — el molde está dentro del skill.
